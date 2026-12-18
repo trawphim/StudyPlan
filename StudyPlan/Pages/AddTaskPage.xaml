@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="StudyPlan.Pages.AddTaskPage"
+             Title="Новая задача">
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="10">
+            <Entry x:Name="TitleEntry" Placeholder="Название задачи" />
+            <Entry x:Name="CourseEntry" Placeholder="Предмет" />
+            <Label Text="Срок сдачи" />
+            <DatePicker x:Name="DeadlinePicker" />
+            <Editor x:Name="DescEditor" Placeholder="Описание (необязательно)" HeightRequest="120" />
+            <Label x:Name="ErrorLabel" TextColor="Red" IsVisible="False" />
+            <Button Text="Сохранить" Clicked="OnSave" />
+            <Button Text="Отмена" Clicked="OnCancel" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

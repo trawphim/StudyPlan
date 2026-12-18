@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:StudyPlan.Models"
+             x:Class="StudyPlan.Pages.TasksPage"
+             Title="Мои дедлайны">
+    <Grid RowDefinitions="Auto,Auto,*,Auto" Padding="16" RowSpacing="8">
+        <Label x:Name="ErrorLabel" TextColor="Red" IsVisible="False" />
+        <Button x:Name="RetryButton" Grid.Row="1" Text="Повторить" IsVisible="False" Clicked="OnRetry" />
+        <ActivityIndicator x:Name="Loading" Grid.Row="2" VerticalOptions="Start" />
+        <CollectionView x:Name="List" Grid.Row="2" SelectionMode="Single" SelectionChanged="OnSelected">
+            <CollectionView.EmptyView>
+                <Label Text="Задач пока нет. Нажмите «Добавить задачу»."
+                       HorizontalOptions="Center" VerticalOptions="Center" TextColor="Gray" />
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:TaskItem">
+                    <Border Padding="12" Margin="0,4">
+                        <VerticalStackLayout>
+                            <Label Text="{Binding Title}" FontAttributes="Bold" FontSize="18" />
+                            <Label Text="{Binding Subtitle}" TextColor="Gray" />
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+        <Button Grid.Row="3" Text="+ Добавить задачу" Clicked="OnAdd" />
+    </Grid>
+</ContentPage>
